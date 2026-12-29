@@ -24,8 +24,14 @@ canvas{touch-action:none}
 </style>
 </head>
 <body>
+<div id="su-ilk" style="position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#123247,#04080f 70%);color:#eef2f7;font:15px system-ui,-apple-system,sans-serif;text-align:center">
+<div style="font-size:30px;letter-spacing:.35em;font-weight:300">SU CITY</div><div id="su-ilk-t" style="color:#c3cedb;font-size:14px;max-width:90vw">Şehir indiriliyor…</div></div>
+<script>(function(){var e=document.getElementById('su-ilk'),t=document.getElementById('su-ilk-t'),n=0,k=setInterval(function(){n++;if(document.getElementById('su-boot')||document.querySelector('canvas')){clearInterval(k);e.remove();return}if(n===75)t.textContent='Bağlantı yavaş, şehir hâlâ indiriliyor…'},200);addEventListener('error',function(x){if(x.target&&x.target.tagName==='SCRIPT'&&e.isConnected)t.textContent='İndirilemedi. Sayfayı yenile.'},true)})()</script>
     <!-- v30 · motor: Three.js 0.187 (ES modülleri, import map). Şehrin kodu klasik betik olarak aynı kalır; modül önce THREE'yi kurar, sonra onu çalıştırır. -->
     <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js">
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/loaders/GLTFLoader.js">
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/SkeletonUtils.js">
     <script type="module">
         import * as T from 'three';
         import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
